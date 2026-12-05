@@ -2077,8 +2077,8 @@
         "protoName" : "owner_changed",
         "number" : 5
       } ],
-      "reservedNumbers" : [ 7, 8, 9, 10 ],
-      "reservedNames" : [ "chat", "routed_action", "routed_clarify", "routed_reply" ],
+      "reservedNumbers" : [ 7, 8, 9, 10, 11 ],
+      "reservedNames" : [ "chat", "continuation", "routed_action", "routed_clarify", "routed_reply" ],
       "constraints" : {
         "minLength" : null,
         "maxLength" : null,
@@ -3400,19 +3400,19 @@
     "outputTypeName" : "NegotiationEnd"
   }, {
     "name" : "ObservePlayedMatch",
-    "inputTypeName" : "OwnerInteraction",
+    "inputTypeName" : "NegotiationEnd",
     "outputTypeName" : "Result"
   }, {
     "name" : "PublishOwnerResult",
-    "inputTypeName" : "OwnerInteraction",
+    "inputTypeName" : "NegotiationEnd",
     "outputTypeName" : "Result"
   }, {
     "name" : "PublishMatchResult",
-    "inputTypeName" : "OwnerInteraction",
+    "inputTypeName" : "NegotiationEnd",
     "outputTypeName" : "Result"
   }, {
     "name" : "Erase approved conversation history",
-    "inputTypeName" : "OwnerInteraction",
+    "inputTypeName" : "NegotiationEnd",
     "outputTypeName" : "Result"
   } ]
 }

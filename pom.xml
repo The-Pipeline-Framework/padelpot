@@ -9,8 +9,9 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <tpf.version>26.11.1-SNAPSHOT</tpf.version>
+    <tpf.compiler.version>${tpf.version}</tpf.compiler.version>
     <quarkus.version>3.39.2</quarkus.version>
-    <pipeline.file>pipeline.yaml</pipeline.file>
+    <pipeline.file>pipeline.tpl</pipeline.file>
   </properties>
   <modules>
     <module>contracts</module>
@@ -85,13 +86,13 @@
     <profile>
       <id>ollama</id>
       <properties>
-        <pipeline.file>pipeline.ollama.yaml</pipeline.file>
+        <pipeline.file>pipeline.ollama.tpl</pipeline.file>
       </properties>
     </profile>
     <profile>
       <id>fixture</id>
       <properties>
-        <pipeline.file>pipeline.fixture.yaml</pipeline.file>
+        <pipeline.file>pipeline.fixture.tpl</pipeline.file>
       </properties>
     </profile>
   </profiles>

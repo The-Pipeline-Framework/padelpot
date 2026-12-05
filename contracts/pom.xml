@@ -11,7 +11,7 @@
     <dependency>
       <groupId>org.pipelineframework</groupId>
       <artifactId>pipelineframework-compiler</artifactId>
-      <version>${tpf.version}</version>
+      <version>${tpf.compiler.version}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
