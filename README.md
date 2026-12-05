@@ -26,7 +26,7 @@ ollama pull gemma4:12b-it-qat
 ./scripts/run.sh ollama
 ```
 
-Ollama must already be running on localhost:11434. This is an explicit provider selection; it never happens automatically. Its model name is inspectable in `app/src/main/resources/pipeline.ollama.yaml`. Local inference needs sufficient memory; use the default remote option if you do not want to run a model locally.
+Ollama must already be running on localhost:11434. This is an explicit provider selection; it never happens automatically. Its model name is inspectable in `app/src/main/resources/pipeline.ollama.tpl`. Local inference needs sufficient memory; use the default remote option if you do not want to run a model locally.
 
 ## Try the conversations
 

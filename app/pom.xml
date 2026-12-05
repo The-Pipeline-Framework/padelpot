@@ -91,7 +91,7 @@
             </goals>
             <configuration>
               <target>
-                <copy file="${project.basedir}/src/main/resources/${pipeline.file}" tofile="${project.build.outputDirectory}/pipeline.yaml" overwrite="true"/>
+                <copy file="${project.basedir}/src/main/resources/${pipeline.file}" tofile="${project.build.outputDirectory}/pipeline.tpl" overwrite="true"/>
               </target>
             </configuration>
           </execution>
@@ -119,7 +119,7 @@
             <path>
               <groupId>org.pipelineframework</groupId>
               <artifactId>pipelineframework-compiler</artifactId>
-              <version>${tpf.version}</version>
+              <version>${tpf.compiler.version}</version>
             </path>
             <path>
               <groupId>org.pipelineframework</groupId>
