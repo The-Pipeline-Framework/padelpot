@@ -1,6 +1,6 @@
 package dev.padelpot.connector;
 
-import com.fasterxml.jackson.databind.*;
+import tools.jackson.databind.*;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.*;
 import java.util.concurrent.*;

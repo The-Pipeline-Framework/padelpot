@@ -1,24 +1,23 @@
 package dev.padelpot.persistence;
 
-import jakarta.persistence.*;
-import java.util.*;
+import org.pipelineframework.persistence.annotation.SnapshotColumn;
+import org.pipelineframework.persistence.annotation.SnapshotId;
+import org.pipelineframework.persistence.annotation.SnapshotTable;
 
-@Entity
-@Table(name = "match_revision")
+@SnapshotTable("match_revision")
 public class MatchEntity {
-  @Id public String revisionId;
-  @Embedded public ChangeReceiptEntity change;
+  @SnapshotId public String revisionId;
+  public String changeRequest;
+  public String changeOwner;
+  public String changeStatus;
+  public String changeMessage;
   public String matchId, organizer, style, area, matchDate, level, status;
 
-  @Column(name = "match_hour")
+  @SnapshotColumn("match_hour")
   public int hour;
 
   public long matchVersion;
   public boolean cancelled, played;
-
-  @ElementCollection(fetch = FetchType.EAGER)
-  public Map<String, String> players = new LinkedHashMap<>();
-
-  @ElementCollection(fetch = FetchType.EAGER)
-  public Map<String, String> teams = new LinkedHashMap<>();
+  public String playersJson;
+  public String teamsJson;
 }

@@ -8,8 +8,8 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <tpf.version>26.11.1-SNAPSHOT</tpf.version>
-    <quarkus.version>3.39.2</quarkus.version>
+    <tpf.version>26.12.5-SNAPSHOT</tpf.version>
+    <quarkus.version>4.0.1</quarkus.version>
     <pipeline.file>pipeline.yaml</pipeline.file>
   </properties>
   <modules>
@@ -38,6 +38,13 @@
         <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-bom</artifactId>
         <version>${quarkus.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.pipelineframework</groupId>
+        <artifactId>pipelineframework-bom</artifactId>
+        <version>${tpf.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
