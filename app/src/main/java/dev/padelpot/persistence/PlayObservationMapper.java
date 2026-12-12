@@ -13,14 +13,15 @@ public class PlayObservationMapper implements Mapper<PlayObservation, PlayObserv
   public PlayObservationEntity toExternal(PlayObservation observation) {
     var entity = new PlayObservationEntity();
     entity.revisionId = observation.match().id() + ":" + observation.match().version();
-    entity.owners.addAll(observation.owners().stream().map(owners::toExternal).toList());
-    entity.match = matches.toExternal(observation.match());
+    entity.ownersJson = SnapshotJson.write(observation.owners().stream().map(owners::toExternal).toList());
+    entity.matchJson = SnapshotJson.write(matches.toExternal(observation.match()));
     return entity;
   }
 
   public PlayObservation fromExternal(PlayObservationEntity entity) {
+    var observedMatch = SnapshotJson.readMatch(entity.matchJson);
     return new PlayObservation(
-        entity.owners.stream().map(owners::fromExternal).toList(),
-        matches.fromExternal(entity.match));
+        SnapshotJson.readOwners(entity.ownersJson).stream().map(owners::fromExternal).toList(),
+        matches.fromExternal(observedMatch));
   }
 }
