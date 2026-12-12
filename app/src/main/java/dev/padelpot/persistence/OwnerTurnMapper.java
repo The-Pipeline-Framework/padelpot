@@ -32,7 +32,7 @@ public class OwnerTurnMapper implements Mapper<TurnState, ApprovedTurnEntity> {
     entity.style = turn.style();
     entity.side = turn.side();
     entity.lastAction = turn.lastAction();
-    entity.transcript.addAll(turn.transcript());
+    entity.transcriptJson = SnapshotJson.write(turn.transcript());
     entity.team = turn.team();
     return entity;
   }
@@ -43,6 +43,6 @@ public class OwnerTurnMapper implements Mapper<TurnState, ApprovedTurnEntity> {
         entity.actorId, entity.mode, entity.matchId,
         entity.turn, entity.deadline, entity.ownerVersion, entity.organizerVersion,
         entity.hour, entity.style, entity.side, entity.lastAction,
-        entity.transcript, entity.ownerText, entity.team, entity.reviewRound);
+        SnapshotJson.readStringList(entity.transcriptJson), entity.ownerText, entity.team, entity.reviewRound);
   }
 }

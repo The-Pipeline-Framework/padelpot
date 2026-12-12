@@ -9,29 +9,39 @@ import org.pipelineframework.mapper.Mapper;
 public class OwnerMapper implements Mapper<Owner, OwnerEntity> {
   public OwnerEntity toExternal(Owner owner) {
     var entity = new OwnerEntity();
-    entity.change = ChangeReceiptEntity.fromDomain(owner.change());
+    var change = owner.change();
+    if (change != null) {
+      entity.changeRequest = change.requestId();
+      entity.changeOwner = change.ownerId();
+      entity.changeStatus = change.status();
+      entity.changeMessage = change.message();
+    }
     entity.revisionId = owner.id() + ":" + owner.version();
     entity.ownerId = owner.id();
     entity.personaVersion = owner.version();
     entity.name = owner.name();
     entity.color = owner.color();
+    var facts = new LinkedHashMap<String, OwnerEntity.StoredFact>();
     owner
         .facts()
         .forEach(
             f ->
-                entity.facts.put(
+                facts.put(
                     f.field(), new OwnerEntity.StoredFact(f.value(), f.source(), f.disclosure())));
-    entity.blocked.addAll(owner.blocked());
+    entity.factsJson = SnapshotJson.write(facts);
+    entity.blockedJson = SnapshotJson.write(owner.blocked());
     return entity;
   }
 
   public Owner fromExternal(OwnerEntity entity) {
+    var facts = SnapshotJson.readFactMap(entity.factsJson);
+    var blocked = SnapshotJson.readStringList(entity.blockedJson);
     return new Owner(
         entity.ownerId,
         entity.name,
         entity.color,
         entity.personaVersion,
-        entity.facts.entrySet().stream()
+        facts.entrySet().stream()
             .map(
                 e ->
                     new PersonaFact(
@@ -40,7 +50,11 @@ public class OwnerMapper implements Mapper<Owner, OwnerEntity> {
                         e.getValue().source,
                         e.getValue().disclosure))
             .toList(),
-        List.copyOf(entity.blocked),
-        entity.change.toDomain());
+        List.copyOf(blocked),
+        new ChangeReceipt(
+            entity.changeRequest == null ? "" : entity.changeRequest,
+            entity.changeOwner == null ? "" : entity.changeOwner,
+            entity.changeStatus == null ? "" : entity.changeStatus,
+            entity.changeMessage == null ? "" : entity.changeMessage));
   }
 }
