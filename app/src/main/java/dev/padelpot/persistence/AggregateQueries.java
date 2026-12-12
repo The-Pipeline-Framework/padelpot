@@ -238,7 +238,7 @@ public class AggregateQueries {
       try {
         var updatedObservations = new LinkedHashMap<String, String>();
         try (PreparedStatement ps =
-                 conn.prepareStatement("SELECT \"revision_id\", \"owners_json\" FROM \"play_observation\"");
+                 conn.prepareStatement("SELECT \"revision_id\", \"owners_json\" FROM \"play_observation\" FOR UPDATE");
              ResultSet rs = ps.executeQuery()) {
           while (rs.next()) {
             String revisionId = rs.getString(1);
