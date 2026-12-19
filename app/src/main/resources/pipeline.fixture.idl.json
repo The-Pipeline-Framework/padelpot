@@ -3392,7 +3392,7 @@
     "outputTypeName" : "OwnerChatPath"
   }, {
     "name" : "Accept conversational reply",
-    "inputTypeName" : "OwnerChatPath",
+    "inputTypeName" : "OwnerReply",
     "outputTypeName" : "Result"
   }, {
     "name" : "Negotiate with personal agent",
@@ -3412,7 +3412,7 @@
     "outputTypeName" : "Result"
   }, {
     "name" : "Erase approved conversation history",
-    "inputTypeName" : "NegotiationEnd",
+    "inputTypeName" : "HistoryEraseRequest",
     "outputTypeName" : "Result"
   } ]
 }
