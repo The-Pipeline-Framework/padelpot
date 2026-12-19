@@ -8,30 +8,15 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <tpf.version>26.12.5-SNAPSHOT</tpf.version>
+    <tpf.version>26.12.5</tpf.version>
+    <tpf.blocks.version>26.12.4</tpf.blocks.version>
     <quarkus.version>4.0.1</quarkus.version>
-    <pipeline.file>pipeline.yaml</pipeline.file>
+    <pipeline.file>pipeline.tpl</pipeline.file>
   </properties>
   <modules>
     <module>contracts</module>
     <module>app</module>
   </modules>
-  <repositories>
-    <repository>
-      <id>central-snapshots</id>
-      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </repository>
-  </repositories>
-  <pluginRepositories>
-    <pluginRepository>
-      <id>central-snapshots</id>
-      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </pluginRepository>
-  </pluginRepositories>
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -92,13 +77,13 @@
     <profile>
       <id>ollama</id>
       <properties>
-        <pipeline.file>pipeline.ollama.yaml</pipeline.file>
+        <pipeline.file>pipeline.ollama.tpl</pipeline.file>
       </properties>
     </profile>
     <profile>
       <id>fixture</id>
       <properties>
-        <pipeline.file>pipeline.fixture.yaml</pipeline.file>
+        <pipeline.file>pipeline.fixture.tpl</pipeline.file>
       </properties>
     </profile>
   </profiles>

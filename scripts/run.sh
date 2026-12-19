@@ -10,9 +10,9 @@ case "$provider" in
    echo 'Set OPENROUTER_API_KEY before running the default Gemma/OpenRouter demo. No inference fallback is enabled.' >&2
    exit 1
   fi
-  export PIPELINE_CONFIG="$project_dir/app/src/main/resources/pipeline.yaml"
+  export PIPELINE_CONFIG="$project_dir/app/src/main/resources/pipeline.tpl"
   ;;
- ollama) maven_args+=(-Pollama); export PIPELINE_CONFIG="$project_dir/app/src/main/resources/pipeline.ollama.yaml" ;;
+ ollama) maven_args+=(-Pollama); export PIPELINE_CONFIG="$project_dir/app/src/main/resources/pipeline.ollama.tpl" ;;
  *) echo 'Usage: scripts/run.sh [openrouter|ollama]' >&2; exit 1 ;;
 esac
 if curl -fsS --max-time 2 http://127.0.0.1:8080/api/view >/dev/null 2>&1; then echo 'Port 8080 already has an application. Stop it before building another demo.' >&2; exit 1; fi

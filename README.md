@@ -8,7 +8,7 @@ A local, open-source padel coordination experiment for Hacktoberfest 2026 — To
 
 ## Run
 
-Requires Java 21 and Python 3 for the optional evidence runner. The included Maven wrapper downloads dependencies. TPF **26.11.1-SNAPSHOT**, Quarkus **3.39.2**. The snapshot includes the [recursive parent-context fix](https://github.com/The-Pipeline-Framework/pipelineframework-runtime/pull/44) needed by this demo; see the [live verification](docs/live-verification.md) for the exact tested runtime build.
+Requires Java 21 and Python 3 for the optional evidence runner. The included Maven wrapper downloads dependencies. TPF **26.12.5**, Quarkus **4.0.1**. See the [live verification](docs/live-verification.md) for the historical runtime build.
 
 Default Gemma 4 (`google/gemma-4-26b-a4b-it`) through OpenRouter:
 
@@ -26,7 +26,7 @@ ollama pull gemma4:12b-it-qat
 ./scripts/run.sh ollama
 ```
 
-Ollama must already be running on localhost:11434. This is an explicit provider selection; it never happens automatically. Its model name is inspectable in `app/src/main/resources/pipeline.ollama.yaml`. Local inference needs sufficient memory; use the default remote option if you do not want to run a model locally.
+Ollama must already be running on localhost:11434. This is an explicit provider selection; it never happens automatically. Its model name is inspectable in `app/src/main/resources/pipeline.ollama.tpl`. Local inference needs sufficient memory; use the default remote option if you do not want to run a model locally.
 
 ## Try the conversations
 

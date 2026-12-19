@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.yaml.snakeyaml.Yaml;
+import org.pipelineframework.config.pipeline.PipelineYamlDocumentLoader;
 
 class ConversationContextSelectionTest {
   private final ConversationContextSelection selector = new ConversationContextSelection();
@@ -72,9 +72,9 @@ class ConversationContextSelectionTest {
 
   @Test
   void authoredInstructionsFitTheAssemblyAllowance() throws Exception {
-    for (String file : List.of("pipeline.yaml", "pipeline.ollama.yaml", "pipeline.fixture.yaml")) {
-      Map<?, ?> document = new Yaml().load(
-          Files.readString(Path.of("src/main/resources", file)));
+    var loader = new PipelineYamlDocumentLoader();
+    for (String file : List.of("pipeline.tpl", "pipeline.ollama.tpl", "pipeline.fixture.tpl")) {
+      Map<?, ?> document = (Map<?, ?>) loader.load(Path.of("src/main/resources", file));
       Map<?, ?> definitions = (Map<?, ?>) document.get("pipelines");
       Map<?, ?> agent = (Map<?, ?>) definitions.get("personal-agent");
       List<?> steps = (List<?>) agent.get("steps");

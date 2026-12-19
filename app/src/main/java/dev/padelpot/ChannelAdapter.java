@@ -259,12 +259,12 @@ public class ChannelAdapter {
 
   String provider() {
     try {
-      String yaml =
+      String pipelineSource =
           new String(
-              getClass().getClassLoader().getResourceAsStream("pipeline.yaml").readAllBytes());
-      return yaml.contains("padelpot.fixture")
+              getClass().getClassLoader().getResourceAsStream("pipeline.tpl").readAllBytes());
+      return pipelineSource.contains("padelpot.fixture")
           ? "Deterministic test fixture — no real inference"
-          : yaml.contains("padelpot-openrouter")
+          : pipelineSource.contains("padelpot-openrouter")
               ? "Gemma 4 · OpenRouter · ZDR required"
               : "Gemma 4 · Ollama · local inference";
     } catch (Exception e) {
