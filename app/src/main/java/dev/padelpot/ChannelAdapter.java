@@ -275,6 +275,9 @@ public class ChannelAdapter {
   @DELETE
   @Path("/owners/{owner}/persona/{field}")
   public Object delete(@PathParam("owner") String owner, @PathParam("field") String field) {
+    // Erasure is an explicit owner action, distinct from persistence of the new typed value.
+    // Execute before mutating in-memory state so a failed erasure leaves memory unchanged.
+    aggregates.eraseOwnerHistory(owner);
     Owner updated;
     synchronized (store) {
       var p = store.player(owner);
@@ -287,8 +290,6 @@ public class ChannelAdapter {
           owner, "agent", "Deleted " + field + ". Pending agreements need fresh authorization.");
       updated = store.ownerValue(owner);
     }
-    // Erasure is an explicit owner action, distinct from persistence of the new typed value.
-    aggregates.eraseOwnerHistory(owner);
     persistOwnerAction(
         new OwnerAdmission.OwnerChanged(updated), owner, updated.change().requestId());
     return Map.of("version", updated.version());

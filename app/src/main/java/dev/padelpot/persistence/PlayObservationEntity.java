@@ -1,16 +1,11 @@
 package dev.padelpot.persistence;
 
-import jakarta.persistence.*;
-import java.util.*;
+import org.pipelineframework.persistence.annotation.SnapshotId;
+import org.pipelineframework.persistence.annotation.SnapshotTable;
 
-@Entity
-@Table(name = "play_observation")
+@SnapshotTable("play_observation")
 public class PlayObservationEntity {
-  @Id public String revisionId;
-
-  @OneToMany(cascade = CascadeType.PERSIST)
-  public List<OwnerEntity> owners = new ArrayList<>();
-
-  @OneToOne(cascade = CascadeType.PERSIST)
-  public MatchEntity match;
+  @SnapshotId public String revisionId;
+  public String matchJson;
+  public String ownersJson;
 }

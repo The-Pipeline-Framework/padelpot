@@ -13,12 +13,15 @@
       <artifactId>persistence-plugin</artifactId>
       <version>${tpf.version}</version>
       <exclusions>
-        <exclusion><groupId>io.quarkus</groupId><artifactId>quarkus-hibernate-reactive-panache</artifactId></exclusion>
         <exclusion><groupId>io.quarkus</groupId><artifactId>quarkus-reactive-pg-client</artifactId></exclusion>
       </exclusions>
     </dependency>
-    <dependency><groupId>io.quarkus</groupId><artifactId>quarkus-hibernate-orm</artifactId></dependency>
     <dependency><groupId>io.quarkus</groupId><artifactId>quarkus-jdbc-h2</artifactId></dependency>
+    <dependency>
+      <groupId>org.pipelineframework</groupId>
+      <artifactId>pipelineframework-api</artifactId>
+      <version>${tpf.version}</version>
+    </dependency>
     <dependency>
       <groupId>dev.padelpot</groupId>
       <artifactId>padelpot-contracts</artifactId>
@@ -42,7 +45,6 @@
     <dependency>
       <groupId>org.pipelineframework.blocks</groupId>
       <artifactId>chat-agent-query</artifactId>
-      <version>${tpf.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -119,7 +121,7 @@
             <path>
               <groupId>org.pipelineframework</groupId>
               <artifactId>pipelineframework-compiler</artifactId>
-              <version>${tpf.compiler.version}</version>
+              <version>${tpf.version}</version>
             </path>
             <path>
               <groupId>org.pipelineframework</groupId>
@@ -134,7 +136,7 @@
             <path>
               <groupId>org.pipelineframework.blocks</groupId>
               <artifactId>chat-agent-query</artifactId>
-              <version>${tpf.version}</version>
+              <version>${tpf.blocks.version}</version>
             </path>
             <path>
               <groupId>dev.padelpot</groupId>
@@ -147,7 +149,6 @@
             <arg>-Apipeline.generatedSourcesDir=${project.build.directory}/generated-sources/pipeline</arg>
             <arg>-Apipeline.module=padelpot-app</arg>
             <arg>-Apipeline.orchestrator.generate=true</arg>
-            <arg>-Apersistence.provider.class=org.pipelineframework.plugin.persistence.provider.VThreadPersistenceProvider</arg>
           </compilerArgs>
         </configuration>
         <executions>
